@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "90392762925",
+    "project_id": "redms-fe637",
+    "storage_bucket": "redms-fe637.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:90392762925:android:4dbddf6115e9f9f3c176a4",
+        "android_client_info": {
+          "package_name": "com.example.dormitory_manage_system"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCx5IpJU7nZ365bGVYIYP4Xr1VMqDdPp60"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,39 @@
+name: dormitory_manage_system
+description: "A system to build a dormitory app"
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.7.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+
+  # Firebase dependencies (Firebase core, auth, firestore, and web)
+  firebase_core: ^2.5.0   # Firebase core package (essential for Firebase initialization)
+  firebase_auth: ^4.5.0   # Firebase authentication package (for login, registration)
+  cloud_firestore: ^4.5.0 # Firestore package (for storing and fetching data)
+
+  # Add Firebase web SDK (only if using web functionality)
+  firebase_auth_web: ^5.8.13  # For Firebase authentication on web (if you plan to support web)
+
+  excel: ^2.1.0
+  file_selector: ^1.0.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/logo.png
+
+
+
