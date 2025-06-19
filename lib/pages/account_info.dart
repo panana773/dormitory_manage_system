@@ -19,9 +19,13 @@ class _AccountInfoPageState extends State<AccountInfoPage> {
   final FirebaseAuth _auth = FirebaseAuth.instance;
   bool _showPasswordStep = false;
   bool _showChangeForm = false;
+
   final TextEditingController _currentPasswordController = TextEditingController();
-  final TextEditingController _newPasswordController = TextEditingController();
-  final TextEditingController _confirmPasswordController = TextEditingController();
+  final TextEditingController _nameController = TextEditingController();
+  final TextEditingController _studentIdController = TextEditingController();
+  final TextEditingController _dormitoryController = TextEditingController();
+  final TextEditingController _roomController = TextEditingController();
+  final TextEditingController _numberController = TextEditingController();
 
   @override
   void initState() {
@@ -37,12 +41,19 @@ class _AccountInfoPageState extends State<AccountInfoPage> {
       if (doc.exists) {
         final data = doc.data()!;
         setState(() {
-          name = data['name'] ?? '없음';
           studentId = id;
+          name = data['name'] ?? '없음';
           dormitory = data['dormitory'] ?? '없음';
           room = data['room'] ?? '없음';
           number = data['number'] ?? '없음';
         });
+
+        // 수정 폼에 기본값 넣기
+        _studentIdController.text = id;
+        _nameController.text = data['name'] ?? '';
+        _dormitoryController.text = data['dormitory'] ?? '';
+        _roomController.text = data['room'] ?? '';
+        _numberController.text = data['number'] ?? '';
       }
     }
   }
@@ -65,26 +76,31 @@ class _AccountInfoPageState extends State<AccountInfoPage> {
     }
   }
 
-  Future<void> _changePassword() async {
-    if (_newPasswordController.text != _confirmPasswordController.text) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('비밀번호가 일치하지 않습니다.')),
-      );
-      return;
-    }
-    try {
-      await _auth.currentUser!.updatePassword(_newPasswordController.text);
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('비밀번호가 성공적으로 변경되었습니다.')),
-      );
-      setState(() {
-        _showPasswordStep = false;
-        _showChangeForm = false;
-      });
-    } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('비밀번호 변경에 실패했습니다.')),
-      );
+  Future<void> _updateAccountInfo() async {
+    final user = _auth.currentUser;
+    if (user != null) {
+      final id = user.email!.split('@')[0];
+      try {
+        await FirebaseFirestore.instance.collection('students').doc(id).update({
+          'name': _nameController.text,
+          'studentId': _studentIdController.text,
+          'dormitory': _dormitoryController.text,
+          'room': _roomController.text,
+          'number': _numberController.text,
+        });
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('계정 정보가 성공적으로 수정되었습니다.')),
+        );
+        setState(() {
+          _showPasswordStep = false;
+          _showChangeForm = false;
+          _loadStudentInfo();
+        });
+      } catch (e) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('계정 정보 수정에 실패했습니다.')),
+        );
+      }
     }
   }
 
@@ -113,7 +129,7 @@ class _AccountInfoPageState extends State<AccountInfoPage> {
                   _showChangeForm = false;
                 });
               },
-              child: const Text('비밀번호 변경'),
+              child: const Text('계정 정보 수정'),
             ),
             if (_showPasswordStep) ...[
               const SizedBox(height: 16),
@@ -131,20 +147,33 @@ class _AccountInfoPageState extends State<AccountInfoPage> {
             if (_showChangeForm) ...[
               const SizedBox(height: 16),
               TextField(
-                controller: _newPasswordController,
-                obscureText: true,
-                decoration: const InputDecoration(labelText: '변경할 비밀번호'),
+                controller: _nameController,
+                decoration: const InputDecoration(labelText: '이름'),
               ),
               const SizedBox(height: 8),
               TextField(
-                controller: _confirmPasswordController,
-                obscureText: true,
-                decoration: const InputDecoration(labelText: '비밀번호 확인'),
+                controller: _studentIdController,
+                decoration: const InputDecoration(labelText: '학번'),
               ),
               const SizedBox(height: 8),
+              TextField(
+                controller: _dormitoryController,
+                decoration: const InputDecoration(labelText: '기숙사 동'),
+              ),
+              const SizedBox(height: 8),
+              TextField(
+                controller: _roomController,
+                decoration: const InputDecoration(labelText: '호실'),
+              ),
+              const SizedBox(height: 8),
+              TextField(
+                controller: _numberController,
+                decoration: const InputDecoration(labelText: '번호'),
+              ),
+              const SizedBox(height: 12),
               ElevatedButton(
-                onPressed: _changePassword,
-                child: const Text('변경하기'),
+                onPressed: _updateAccountInfo,
+                child: const Text('수정하기'),
               ),
             ],
           ],

@@ -20,6 +20,7 @@ dependencies:
 
   # Add Firebase web SDK (only if using web functionality)
   firebase_auth_web: ^5.8.13  # For Firebase authentication on web (if you plan to support web)
+  table_calendar: ^3.0.9
 
   excel: ^2.1.0
   file_selector: ^1.0.2
